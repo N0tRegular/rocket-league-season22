@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rocket League Season 22</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  background: linear-gradient(180deg, #020617, #0f172a);
+  text-align: center;
+}
+
+/* Header */
+header {
+  padding: 40px;
+  font-size: 2em;
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+}
+
+/* Cards */
+.card {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 1100px;
+  border-radius: 15px;
+  background: rgba(17,24,39,0.9);
+  box-shadow: 0 0 25px rgba(14,165,233,0.4);
+}
+
+/* Videos */
+iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Cars */
+.car-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.car {
+  width: 150px;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #1f2937;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.car img {
+  width: 100%;
+}
+
+.car.selected {
+  outline: 3px solid #22c55e;
+  box-shadow: 0 0 15px #22c55e;
+}
+
+/* Shop */
+.item {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.common { background: gray; }
+.rare { background: blue; }
+.epic { background: purple; }
+
+/* XP Bar */
+.bar {
+  width: 80%;
+  height: 20px;
+  background: #1f2937;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 10px;
+}
+
+/* Leaderboard */
+table {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 10px;
+  border-bottom: 1px solid gray;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  🚀 Season 22 Final Hub
+</header>
+
+<div class="card">
+  <h2>🎬 Teasers</h2>
+  <iframe src="https://www.youtube.com/embed/GWqQNkNhydc"></iframe>
+  <iframe src="https://www.youtube.com/embed/7XlX8WkFZ9E"></iframe>
+</div>
+
+<div class="card">
+  <h2>🏎️ Select Your Car</h2>
+  <div class="car-grid">
+    <div class="car" onclick="selectCar(this,'Octane')">
+      <img src="https://static.wikia.nocookie.net/rocketleague/images/8/8f/Octane.png">
+      Octane
+    </div>
+    <div class="car" onclick="selectCar(this,'Dominus')">
+      <img src="https://static.wikia.nocookie.net/rocketleague/images/0/0f/Dominus.png">
+      Dominus
+    </div>
+    <div class="car" onclick="selectCar(this,'Fennec')">
+      <img src="https://static.wikia.nocookie.net/rocketleague/images/5/59/Fennec.png">
+      Fennec
+    </div>
+  </div>
+  <p id="carText"></p>
+</div>
+
+<div class="card">
+  <h2>🛒 Item Shop</h2>
+  <div class="item common" onclick="buy(100)">Common Wheels - 100</div>
+  <div class="item rare" onclick="buy(200)">Rare Boost - 200</div>
+  <div class="item epic" onclick="buy(300)">Epic Explosion - 300</div>
+  <p id="coins"></p>
+</div>
+
+<div class="card">
+  <h2>🧠 Level</h2>
+  <div class="bar"><div id="fill" class="fill"></div></div>
+  <p id="level"></p>
+  <button onclick="play()">Play Match</button>
+</div>
+
+<div class="card">
+  <h2>🏆 Leaderboard</h2>
+  <table>
+    <tr><th>Player</th><th>Level</th></tr>
+    <tr><td>You</td><td id="youLvl"></td></tr>
+    <tr><td>Pro123</td><td>15</td></tr>
+    <tr><td>RL_God</td><td>22</td></tr>
+  </table>
+</div>
+
+<script>
+let coins = Number(localStorage.getItem("coins")) || 500;
+let xp = Number(localStorage.getItem("xp")) || 0;
+
+update();
+
+function update(){
+  document.getElementById("coins").innerText="Coins: "+coins;
+  document.getElementById("level").innerText="XP: "+xp+" | Level: "+Math.floor(xp/100);
+  document.getElementById("youLvl").innerText=Math.floor(xp/100);
+
+  document.getElementById("fill").style.width=(xp%100)+"%";
+}
+
+function selectCar(el,name){
+  document.querySelectorAll(".car").forEach(c=>c.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("carText").innerText="Selected: "+name;
+}
+
+function buy(price){
+  if(coins>=price){
+    coins-=price;
+    localStorage.setItem("coins",coins);
+    update();
+    alert("Bought!");
+  } else alert("Not enough coins");
+}
+
+function play(){
+  xp+=50;
+  coins+=50;
+  localStorage.setItem("xp",xp);
+  localStorage.setItem("coins",coins);
+  update();
+}
+</script>
+
+</body>
+</html>
